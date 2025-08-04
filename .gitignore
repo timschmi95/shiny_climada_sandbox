@@ -1,0 +1,8 @@
+# Hidden Files
+.*
+
+# Keep the .gitignore file
+!/.gitignore
+
+# Pycache
+**/__pycache__/
