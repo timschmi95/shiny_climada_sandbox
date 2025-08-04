@@ -69,7 +69,10 @@ app_ui = ui.page_sidebar(
             ),
         ),
 
-        ui.card(ui.card_header("Empty tile")),
+        ui.card(
+            ui.card_header("Impact summary"),
+            ui.output_text("tot_impact"),
+            ),
         col_widths={9,3},
     ),
 
@@ -82,6 +85,16 @@ def server(input: Inputs, output: Outputs, session: Session):
     exp_ch = reactive.Value(exp_ch_init)
 
     # print(exp_ch.get().gdf.head())
+
+    @output
+    @render.text
+    def tot_impact():
+        if input.day() != "None":
+            event_idx = np.where(imp().event_name == f"ev_{input.day()}")[0]
+            imp_at_event = imp().at_event[event_idx][0]
+
+            return f"{input.day()}: Expected {int(imp_at_event)} damaged buildings"
+        return "No valid day selected."
 
     @reactive.calc
     def imp():
@@ -264,7 +277,7 @@ def server(input: Inputs, output: Outputs, session: Session):
                 bounds=[[imp_coord_4326.y.min(), imp_coord_4326.x.min()],
                         [imp_coord_4326.y.max(), imp_coord_4326.x.max()]],
                 name='Impact Points',
-                opacity=0.7
+                opacity=0.9
             )
             m.add_layer(imp_raster)
 
