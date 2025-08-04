@@ -1,0 +1,15 @@
+name: shiny_climada_env
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - climada>=6.0
+  - ipykernel>=6.25.0
+  - ipyleaflet>=0.20.0
+  - ipywidgets>=8.0.0
+  - leafmap>=0.48
+  - python>=3.11,<3.12
+  - pip
+  - shiny=1.4.0
+  - shinywidgets=0.6.2
+
